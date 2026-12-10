@@ -9,8 +9,6 @@ import {
   EyeOffIcon,
   ShieldCheckIcon,
   AlertCircleIcon,
-  UserCheckIcon,
-  GraduationCapIcon,
 } from '../../components/Icons';
 import { loginApi } from '../../lib/api';
 import { setAuth, isAuthenticated } from '../../lib/auth';
@@ -50,12 +48,6 @@ export default function LoginPage() {
     } finally {
       setLoading(false);
     }
-  };
-
-  const handleQuickFill = (u: string, p: string) => {
-    setUsername(u);
-    setPassword(p);
-    setError(null);
   };
 
   return (
@@ -110,7 +102,7 @@ export default function LoginPage() {
                   type="text"
                   required
                   autoFocus
-                  placeholder="Contoh: admin atau walikelas"
+                  placeholder="Masukkan username atau NISN"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   className="block w-full pl-10 pr-3 py-2.5 text-xs sm:text-sm bg-slate-50 text-slate-900 font-semibold border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent placeholder:text-slate-400 transition-all shadow-2xs"
@@ -167,68 +159,6 @@ export default function LoginPage() {
               </button>
             </div>
           </form>
-
-          {/* Quick Demo Credentials Info */}
-          <div className="mt-5 pt-4 border-t border-slate-100">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2 text-center">
-              Pilihan Akun Uji Coba (Klik untuk Mengisi)
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              {/* Card Admin */}
-              <button
-                type="button"
-                onClick={() => handleQuickFill('admin', 'admin123')}
-                className="p-2 text-left bg-blue-50/70 hover:bg-blue-100/70 border border-blue-200/80 rounded-xl transition-all cursor-pointer group"
-              >
-                <div className="flex items-center gap-1.5 font-bold text-blue-900 text-xs">
-                  <ShieldCheckIcon className="w-3.5 h-3.5 text-blue-700" />
-                  <span>Admin / TU</span>
-                </div>
-                <p className="text-[11px] text-blue-700 mt-1">
-                  User: <span className="font-mono font-bold">admin</span>
-                </p>
-                <p className="text-[10px] text-blue-600/80 mt-0.5">
-                  Akses penuh &amp; kelola user
-                </p>
-              </button>
-
-              {/* Card Wali Kelas */}
-              <button
-                type="button"
-                onClick={() => handleQuickFill('walikelas', 'wali123')}
-                className="p-2 text-left bg-indigo-50/70 hover:bg-indigo-100/70 border border-indigo-200/80 rounded-xl transition-all cursor-pointer group"
-              >
-                <div className="flex items-center gap-1.5 font-bold text-indigo-900 text-xs">
-                  <UserCheckIcon className="w-3.5 h-3.5 text-indigo-700" />
-                  <span>Wali Kelas</span>
-                </div>
-                <p className="text-[11px] text-indigo-700 mt-1">
-                  User: <span className="font-mono font-bold">walikelas</span>
-                </p>
-                <p className="text-[10px] text-indigo-600/80 mt-0.5">
-                  Input nilai santri &amp; PDF
-                </p>
-              </button>
-
-              {/* Card Siswa / Santri */}
-              <button
-                type="button"
-                onClick={() => handleQuickFill('siswa', 'siswa123')}
-                className="p-2 text-left bg-sky-50/70 hover:bg-sky-100/70 border border-sky-200/80 rounded-xl transition-all cursor-pointer group"
-              >
-                <div className="flex items-center gap-1.5 font-bold text-sky-900 text-xs">
-                  <GraduationCapIcon className="w-3.5 h-3.5 text-sky-700" />
-                  <span>Santri / Siswa</span>
-                </div>
-                <p className="text-[11px] text-sky-700 mt-1">
-                  User: <span className="font-mono font-bold">siswa</span>
-                </p>
-                <p className="text-[10px] text-sky-600/80 mt-0.5">
-                  Lihat hasil nilai &amp; rapor
-                </p>
-              </button>
-            </div>
-          </div>
         </div>
 
         {/* Security badge footer */}
